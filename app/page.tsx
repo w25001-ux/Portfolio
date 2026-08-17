@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 
 const navItems = [["About", "about"], ["Work", "work"], ["Skills", "skills"], ["Strengths", "strengths"], ["Hobby", "hobby"], ["Contact", "contact"]];
 
@@ -13,11 +14,26 @@ const strengths = [
 ];
 
 const skillGroups = [
-  { title: "Languages", items: [["Java", "基本的な文法理解と簡単なプログラム作成"], ["HTML", "Webページの基本構造を作成"], ["CSS", "レイアウト調整やシンプルなデザイン"]] },
-  { title: "Framework", items: [["Next.js", "ページ作成・ルーティング・コンポーネント構築の基礎"]] },
-  { title: "Database", items: [["MySQL", "基本的なデータ操作（CRUD）と簡単なテーブル設計"]] },
-  { title: "Tools", items: [["GitHub", "リポジトリ管理・バージョン管理"], ["Visual Studio Code", "コーディング・開発環境構築"]] },
-  { title: "Certifications", items: [["CompTIA ITF+", "ネットワーク・セキュリティ・データ管理などのIT基礎知識"], ["Oracle Java Bronze", "Javaの基本構文とオブジェクト指向の基礎"]] },
+  { title: "Languages", mark: "</>", items: [["Java", "基本的な文法理解と簡単なプログラム作成", "72"], ["HTML", "Webページの基本構造を作成", "88"], ["CSS", "レイアウト調整やデザイン", "82"]] },
+  { title: "Framework", mark: "N", items: [["Next.js", "App Router・ルーティング・コンポーネント構築", "70"]] },
+  { title: "Database", mark: "DB", items: [["MySQL", "基本的なデータ操作（CRUD）とテーブル設計", "68"]] },
+  { title: "Tools", mark: "{ }", items: [["GitHub", "リポジトリ管理・バージョン管理", "76"], ["Visual Studio Code", "コーディング・開発環境構築", "85"]] },
+  { title: "Certifications", mark: "✓", items: [["CompTIA ITF+", "ネットワーク・セキュリティ・データ管理", "100"], ["Oracle Java Bronze", "Javaの基本構文とオブジェクト指向", "100"]] },
+];
+
+// 新しい作品を追加するときは、この配列へ同じ形式で1件追加してください。
+const projects = [
+  {
+    category: "WEB DESIGN / DEVELOPMENT",
+    title: "Portfolio Website",
+    description: "自分の学びと成長を伝えるためのポートフォリオサイト。情報を整理し、初めて見る人にも分かりやすい構成と、レスポンシブなデザインを意識して制作しました。",
+    process: "企画 / 構成 / デザイン / 実装 / 改善",
+    languages: "HTML / CSS / JavaScript",
+    framework: "Next.js",
+    tools: "GitHub / Visual Studio Code",
+    learning: "伝えたい内容の優先順位を考え、デザインと実装を結びつける大切さを学びました。また、端末ごとの見え方を確認しながら改善する経験ができました。",
+    accent: "gold",
+  },
 ];
 
 export default function Home() {
@@ -31,7 +47,7 @@ export default function Home() {
   return (
     <main>
       <header className="site-header">
-        <a className="logo" href="#top" onClick={closeMenu} aria-label="ページ上部へ"><span>A</span>TH</a>
+        <a className="logo signature" href="#top" onClick={closeMenu} aria-label="ページ上部へ">aung<span className="signature-stroke" /></a>
         <nav id="mobile-menu" className={menuOpen ? "nav open" : "nav"} aria-label="メインナビゲーション">
           {navItems.map(([label, id]) => <a key={id} href={`#${id}`} onClick={closeMenu}>{label}</a>)}
         </nav>
@@ -40,13 +56,13 @@ export default function Home() {
 
       <section className="hero" id="top">
         <div className="hero-copy reveal">
-          <p className="eyebrow">PORTFOLIO — 2026</p>
-          <h1>学びを、<br /><em>かたち</em>にする。</h1>
+          <p className="eyebrow">CREATIVE DEVELOPER · TOKYO</p>
+          <h1>まだない未来を、<br /><em>つくる。</em></h1>
           <p className="hero-lead">デザインとテクノロジーを通して、<br />一歩ずつ成長を続けています。</p>
           <div className="hero-actions"><a className="button primary" href="#work">作品を見る <span>↗</span></a><a className="text-link" href="#about">私について <span>↓</span></a></div>
         </div>
         <div className="hero-visual reveal delay-1">
-          <div className="photo-frame"><div className="photo-placeholder" role="img" aria-label="後からプロフィール写真に差し替える仮画像"><span className="portrait-head" /><span className="portrait-body" /><small>YOUR PHOTO</small></div></div>
+          <div className="photo-frame"><div className="photo-placeholder"><Image className="profile-photo" src="/profile-enhanced.png" alt="青空の下に立つAUNG THI HA" width={1024} height={1024} priority sizes="(max-width: 900px) 88vw, 42vw" /></div></div>
           <div className="hero-note"><span>Based in</span><strong>JAPAN</strong></div><div className="orbit-text">LEARN • CREATE • GROW •</div>
         </div>
         <div className="scroll-hint">SCROLL <span /></div>
@@ -62,12 +78,20 @@ export default function Home() {
 
       <section className="section work-section" id="work">
         <div className="section-heading light reveal"><span>02</span><p>SELECTED WORK</p><h2>考えて、つくって、<br />次へつなげる。</h2></div>
-        <article className="work-card reveal"><div className="work-preview"><div className="browser-mock"><div className="browser-top"><i /><i /><i /></div><div className="mock-content"><span>PORTFOLIO</span><strong>My Creative<br />Journey.</strong><b>VIEW PROJECT →</b></div></div></div><div className="work-info"><p className="card-label">WEB DESIGN / DEVELOPMENT</p><h3>Portfolio Website</h3><p>自分の学びと成長を伝えるためのポートフォリオサイト。情報を整理し、初めて見る人にも分かりやすい構成と、レスポンシブなデザインを意識して制作しました。</p><dl><div><dt>PROCESS</dt><dd>企画 / 構成 / デザイン / 実装 / 改善</dd></div><div><dt>LANGUAGES</dt><dd>HTML / CSS / JavaScript</dd></div><div><dt>FRAMEWORK</dt><dd>Next.js</dd></div><div><dt>TOOLS</dt><dd>GitHub / Visual Studio Code</dd></div></dl><div className="learning"><strong>学んだこと</strong><p>伝えたい内容の優先順位を考え、デザインと実装を結びつける大切さを学びました。また、端末ごとの見え方を確認しながら改善する経験ができました。</p></div></div></article>
+        <div className="projects-list">
+          {projects.map((project, index) => (
+            <article className={`work-card reveal project-${project.accent}`} key={project.title}>
+              <div className="work-preview"><span className="project-number">0{index + 1}</span><div className="browser-mock"><div className="browser-top"><i /><i /><i /></div><div className="mock-content"><span>{project.category}</span><strong>{project.title}</strong><b>VIEW PROJECT →</b></div></div></div>
+              <div className="work-info"><p className="card-label">{project.category}</p><h3>{project.title}</h3><p>{project.description}</p><dl><div><dt>PROCESS</dt><dd>{project.process}</dd></div><div><dt>LANGUAGES</dt><dd>{project.languages}</dd></div><div><dt>FRAMEWORK</dt><dd>{project.framework}</dd></div><div><dt>TOOLS</dt><dd>{project.tools}</dd></div></dl><div className="learning"><strong>学んだこと</strong><p>{project.learning}</p></div></div>
+            </article>
+          ))}
+        </div>
       </section>
 
-      <section className="section" id="skills">
+      <section className="section skills-section" id="skills">
         <div className="section-heading reveal"><span>03</span><p>SKILLS</p><h2>今できることと、<br />これから伸ばすこと。</h2></div>
-        <div className="skills-grid">{skillGroups.map((group, index) => <article className="skill-card reveal" style={{ animationDelay: `${index * .08}s` }} key={group.title}><p className="skill-index">0{index + 1}</p><h3>{group.title}</h3>{group.items.map(([name, description]) => <div className="skill-item" key={name}><strong>{name}</strong><p>{description}</p></div>)}</article>)}</div>
+        <div className="tech-marquee" aria-hidden="true"><div>NEXT.JS • JAVA • HTML • CSS • MYSQL • GITHUB • NEXT.JS • JAVA • HTML • CSS • MYSQL • GITHUB •</div></div>
+        <div className="skills-grid">{skillGroups.map((group, index) => <article className="skill-card reveal" style={{ animationDelay: `${index * .08}s` }} key={group.title}><div className="skill-top"><p className="skill-index">0{index + 1}</p><span className="skill-mark">{group.mark}</span></div><h3>{group.title}</h3>{group.items.map(([name, description, level]) => <div className="skill-item" key={name}><div className="skill-name"><strong>{name}</strong><span>{level}%</span></div><p>{description}</p><div className="skill-meter"><i style={{ "--level": `${level}%` } as React.CSSProperties} /></div></div>)}</article>)}</div>
       </section>
 
       <section className="section strengths-section" id="strengths">
@@ -80,8 +104,8 @@ export default function Home() {
         <div className="hobby-grid">{[["釣り", "自然の中でリラックスできる時間", "〰"], ["音楽", "気分転換や集中したいときに", "♫"], ["団体旅行", "人との交流や新しい体験が好き", "↗"], ["学ぶこと", "知らなかったことに出会う楽しさ", "+"], ["ものづくり", "デザインを考え、形にする時間", "◇"]].map(([title, desc, icon]) => <article className="hobby-card reveal" key={title}><span>{icon}</span><h3>{title}</h3><p>{desc}</p></article>)}</div>
       </section>
 
-      <section className="contact-section" id="contact"><p className="eyebrow reveal">LET&apos;S CONNECT</p><h2 className="reveal">一緒に、新しいものを<br /><em>つくりませんか？</em></h2><p className="contact-lead reveal">ご覧いただき、ありがとうございます。<br />ご連絡はこちらからお気軽にどうぞ。</p><a className="button primary reveal" href="mailto:your-email@example.com">メールを送る <span>↗</span></a><p className="email-note">※ your-email@example.com をご自身のメールアドレスへ変更してください</p></section>
-      <footer><a className="logo" href="#top"><span>A</span>TH</a><p>© 2026 AUNG THI HA</p><a href="#top">BACK TO TOP ↑</a></footer>
+      <section className="contact-section" id="contact"><p className="eyebrow reveal">LET&apos;S BUILD SOMETHING GREAT</p><h2 className="reveal">アイデアを、<br /><em>現実にしよう。</em></h2><p className="contact-lead reveal">ご覧いただき、ありがとうございます。<br />制作やお仕事について、お気軽にご連絡ください。</p><div className="contact-actions"><a className="button primary reveal" href="mailto:w25001@osfl.ac.jp">メールを送る <span>↗</span></a><a className="button outline reveal" href="https://github.com/w25001-ux" target="_blank" rel="noreferrer">GitHubを見る <span>↗</span></a></div><a className="contact-email" href="mailto:w25001@osfl.ac.jp">w25001@osfl.ac.jp</a></section>
+      <footer><a className="logo signature" href="#top">aung<span className="signature-stroke" /></a><p>© 2026 AUNG THI HA</p><div className="footer-links"><a href="https://github.com/w25001-ux" target="_blank" rel="noreferrer">GITHUB ↗</a><a href="#top">TOP ↑</a></div></footer>
     </main>
   );
 }
