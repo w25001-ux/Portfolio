@@ -63,9 +63,9 @@ export default function Home() {
     <div className="canvas">
       <section className="hero" id="top">
         <div className="hero-top"><span>PORTFOLIO / 2026</span><span>MYANMAR → JAPAN</span></div>
-        <div className="hero-title"><p>DESIGN × CODE × CURIOSITY</p><h1>AUNG<br />THI <em>HA</em></h1></div>
+        <div className="hero-title"><h1>AUNG<br />THI <em>HA</em></h1></div>
         <div className="hero-photo"><Image src="/profile-enhanced.png" alt="青空の下に立つAUNG THI HA" fill priority sizes="(max-width: 800px) 100vw, 44vw" /><span className="photo-index">PORTRAIT—001</span></div>
-        <div className="hero-intro"><p>デザインとテクノロジーを学び、<br />まだない答えをつくる。</p><a href="#projects">VIEW MY WORK <b>↘</b></a></div>
+        <div className="hero-intro"><p>システムエンジニアを目指し、<br />プログラミングを学び続ける。</p><a href="#projects">VIEW MY WORK <b>↘</b></a></div>
         <div className="hero-stamp"><span>OPEN TO</span><strong>NEW<br />IDEAS</strong></div>
       </section>
 
@@ -75,7 +75,7 @@ export default function Home() {
         <div className="kicker"><span>01</span><p>WHO I AM</p></div>
         <div className="about-head"><h2>変化を恐れず、<br /><i>前へ進む。</i></h2><p className="lead">私はミャンマー出身の<br /><strong>AUNG THI HA</strong>です。</p></div>
         <div className="about-body"><p>現在は日本で生活しながら、日本語とIT技術の両方を学んでいます。新しい環境でも前向きに挑戦できることが私の強みです。</p><p>難しいことでもすぐに諦めず、学び、試し、改善することを大切にしています。これから知識と技術をさらに身につけ、会社と社会に貢献できるエンジニアを目指します。</p></div>
-        <div className="about-facts"><div><small>FROM</small><b>MYANMAR</b></div><div><small>BASED</small><b>JAPAN</b></div><div><small>FOCUS</small><b>IT × DESIGN</b></div></div>
+        <div className="about-facts"><div><small>FROM</small><b>MYANMAR</b></div><div><small>BASED</small><b>JAPAN</b></div><div><small>FOCUS</small><b>PROGRAMMING</b></div></div>
       </section>
 
       <section className="projects panel dark" id="projects">
