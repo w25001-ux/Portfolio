@@ -5,8 +5,23 @@ import { useEffect, useState } from "react";
 
 const links = [["01", "ABOUT", "about"], ["02", "PROJECTS", "projects"], ["03", "SKILLS", "skills"], ["04", "STRENGTHS", "strengths"], ["05", "LIFE", "hobby"], ["06", "CONTACT", "contact"]];
 
-const projects = [
-  { year: "2026", type: "WEB / DEVELOPMENT", title: "PORTFOLIO WEBSITE", description: "自分の学び、作品、可能性をひとつの体験として伝えるポートフォリオ。情報設計からビジュアル、レスポンシブ実装まで行いました。", stack: ["NEXT.JS", "TYPESCRIPT", "CSS", "GITHUB"] },
+type Project = {
+  year: string;
+  type: string;
+  title: string;
+  description: string;
+  stack: string[];
+  learning: string;
+  href: string;
+  live?: string;
+  image?: string;
+  imageAlt?: string;
+};
+
+const projects: Project[] = [
+  { year: "2026", type: "WEB / DEVELOPMENT", title: "PORTFOLIO WEBSITE", description: "自分の学び、作品、可能性をひとつの体験として伝えるポートフォリオ。情報設計からビジュアル、レスポンシブ実装まで行いました。", stack: ["NEXT.JS", "TYPESCRIPT", "CSS", "GITHUB"], learning: "情報の優先順位を考え、デザインと実装を結びつけること。端末ごとの見え方を確認し、改善を繰り返すこと。", href: "https://github.com/w25001-ux/Portfolio" },
+  { year: "2026", type: "WEB / FRONTEND", title: "OMORO HINODEEN WEBSITE", description: "住宅型有料老人ホーム「おもろ日の出園」の施設情報を紹介するWebサイト。施設案内、サービス内容、写真、お問い合わせ先、Googleマップを一つのページに整理しました。", stack: ["HTML", "CSS", "GITHUB PAGES"], learning: "HTMLで情報を意味ごとに構成し、CSSで写真・文章・地図を見やすく配置する基礎を学びました。", image: "/project-care-home.png", imageAlt: "おもろ日の出園の建物", href: "https://github.com/w25001-ux/my-first-project", live: "https://w25001-ux.github.io/my-first-project/" },
+  { year: "2026", type: "TEAM / FULL STACK", title: "ZODIAC SIGN FINDER", description: "誕生日から星座を検索できるWebアプリ。12星座の一覧と詳細ページを備え、フロントエンドからSpring BootのREST APIへ接続します。私はUIデザインとフロントエンド、API連携を担当しました。", stack: ["HTML", "CSS", "JAVASCRIPT", "JAVA", "SPRING BOOT", "REST API"], learning: "チームで役割分担し、レスポンシブUIとバックエンドAPIをつないで一つのアプリとして完成させる流れを学びました。", image: "/project-zodiac.png", imageAlt: "Zodiac Sign Finderの星座検索画面", href: "https://github.com/w25001-ux/ZODIAC-SPRING-APP" },
 ];
 
 const skills = [
@@ -68,8 +83,8 @@ export default function Home() {
         <h2 className="giant">WORK<span>.</span></h2>
         <div className="project-list">{projects.map((p, i) => <article className="project" key={p.title}>
           <div className="project-meta"><span>0{i + 1}</span><span>{p.year}</span><span>{p.type}</span></div>
-          <div className="project-visual"><div className="screen"><span className="screen-logo">aung.</span><strong>MAKE<br />IT REAL.</strong><i>PORTFOLIO EXPERIENCE</i></div></div>
-          <div className="project-copy"><h3>{p.title}</h3><p>{p.description}</p><div className="tags">{p.stack.map(x => <span key={x}>{x}</span>)}</div><div className="project-note"><b>学んだこと</b><p>情報の優先順位を考え、デザインと実装を結びつけること。端末ごとの見え方を確認し、改善を繰り返すこと。</p></div></div>
+          <div className={`project-visual ${p.image ? "has-image" : ""}`}>{p.image ? <Image src={p.image} alt={p.imageAlt ?? p.title} width={1200} height={900} sizes="(max-width: 900px) 100vw, 40vw" /> : <div className="screen"><span className="screen-logo">aung.</span><strong>MAKE<br />IT REAL.</strong><i>PORTFOLIO EXPERIENCE</i></div>}</div>
+          <div className="project-copy"><h3>{p.title}</h3><p>{p.description}</p><div className="tags">{p.stack.map(x => <span key={x}>{x}</span>)}</div><div className="project-note"><b>学んだこと</b><p>{p.learning}</p></div><div className="project-actions"><a href={p.href} target="_blank" rel="noreferrer">VIEW ON GITHUB ↗</a>{p.live && <a href={p.live} target="_blank" rel="noreferrer">LIVE SITE ↗</a>}</div></div>
         </article>)}</div>
         <p className="add-note">次の挑戦と作品も、ここに少しずつ加えていきます。</p>
       </section>
