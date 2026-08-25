@@ -25,12 +25,12 @@ const projects: Project[] = [
 ];
 
 const skills = [
-  { mark: "01", symbol: "☕", icon: "java", level: 72, name: "Java", note: "基本文法・オブジェクト指向・簡単なプログラム" },
-  { mark: "02", symbol: "5 / 3", icon: "web", level: 86, name: "HTML / CSS", note: "構造設計・レスポンシブ・UIスタイリング" },
-  { mark: "03", symbol: "N", icon: "next", level: 70, name: "Next.js", note: "App Router・コンポーネント・ルーティング" },
-  { mark: "04", symbol: "DB", icon: "mysql", level: 66, name: "MySQL", note: "CRUD・基本的なテーブル設計" },
-  { mark: "05", symbol: "GH", icon: "github", level: 76, name: "GitHub", note: "リポジトリ・バージョン管理" },
-  { mark: "06", symbol: "〈〉", icon: "vscode", level: 84, name: "VS Code", note: "開発環境・拡張機能・コーディング" },
+  { mark: "01", symbol: "☕", icon: "java", status: "資格・個人学習", name: "Java", note: "基本文法・オブジェクト指向・簡単なプログラム" },
+  { mark: "02", symbol: "5 / 3", icon: "web", status: "個人制作", name: "HTML / CSS", note: "構造設計・レスポンシブ・UIスタイリング" },
+  { mark: "03", symbol: "N", icon: "next", status: "本サイトで使用", name: "Next.js", note: "App Router・コンポーネント・ルーティング" },
+  { mark: "04", symbol: "DB", icon: "mysql", status: "CRUD学習", name: "MySQL", note: "基本的なデータ操作・簡単なテーブル設計" },
+  { mark: "05", symbol: "GH", icon: "github", status: "制作・公開", name: "GitHub", note: "リポジトリ・バージョン管理" },
+  { mark: "06", symbol: "〈〉", icon: "vscode", status: "日常利用", name: "VS Code", note: "開発環境・拡張機能・コーディング" },
 ];
 
 const strengths = [
@@ -53,14 +53,15 @@ export default function Home() {
   const close = () => setOpen(false);
 
   return <main>
+    <a className="skip-link" href="#content">本文へ移動</a>
     <aside className="rail">
       <a href="#top" className="brand" aria-label="トップへ"><Image src="/aung-signature.png" alt="aung" width={260} height={140} priority /></a>
-      <nav className={open ? "rail-nav open" : "rail-nav"} aria-label="メインナビゲーション">{links.map(([n, label, id]) => <a key={id} href={`#${id}`} onClick={close}><small>{n}</small><span>{label}</span></a>)}</nav>
+      <nav id="main-navigation" className={open ? "rail-nav open" : "rail-nav"} aria-label="メインナビゲーション">{links.map(([n, label, id]) => <a key={id} href={`#${id}`} onClick={close}><small>{n}</small><span>{label}</span></a>)}</nav>
       <div className="rail-foot"><span>JPN</span><i /><span>2026</span></div>
-      <button className={open ? "menu open" : "menu"} aria-label="メニュー" aria-expanded={open} onClick={() => setOpen(!open)}><i /><i /></button>
+      <button className={open ? "menu open" : "menu"} aria-label="メニュー" aria-controls="main-navigation" aria-expanded={open} onClick={() => setOpen(!open)}><i /><i /></button>
     </aside>
 
-    <div className="canvas">
+    <div className="canvas" id="content" tabIndex={-1}>
       <section className="hero" id="top">
         <div className="hero-top"><span>PORTFOLIO / 2026</span><span>MYANMAR → JAPAN</span></div>
         <div className="hero-title"><h1>AUNG<br />THI <em>HA</em></h1></div>
@@ -92,14 +93,14 @@ export default function Home() {
       <section className="skills panel" id="skills">
         <div className="kicker"><span>03</span><p>TECHNICAL SKILLS</p></div>
         <div className="skills-heading"><h2>TOOLS I USE<br />TO <i>CREATE.</i></h2><p>今できることを確実に。<br />次にできることを、もっと大きく。</p></div>
-        <div className="skill-board">{skills.map(s => <article key={s.name}><div className="skill-orbit" style={{ "--level": `${s.level * 3.6}deg` } as React.CSSProperties}><span className={`tech-logo ${s.icon}`} aria-hidden="true">{s.symbol}</span></div><div className="skill-data"><small>{s.mark} / {s.level}%</small><h3>{s.name}</h3><p>{s.note}</p><div className="skill-bar"><i style={{ width: `${s.level}%` }} /></div></div></article>)}</div>
+        <div className="skill-board">{skills.map(s => <article key={s.name}><div className="skill-orbit"><span className={`tech-logo ${s.icon}`} aria-hidden="true">{s.symbol}</span></div><div className="skill-data"><small>{s.mark} / {s.status}</small><h3>{s.name}</h3><p>{s.note}</p></div></article>)}</div>
         <div className="certs"><div className="cert-intro"><small>PROFESSIONAL &amp; LANGUAGE</small><p>CERTIFICATIONS</p><b>資格・認定</b></div><article className="cert-card comptia"><span className="cert-badge">ITF<span>+</span></span><div><small>COMPTIA CERTIFIED</small><h3>CompTIA ITF+</h3><p>ネットワーク・セキュリティ・データ管理など、ITの基礎知識を習得。</p></div></article><article className="cert-card oracle"><span className="cert-badge">J<span>♨</span></span><div><small>ORACLE CERTIFIED</small><h3>Java Bronze</h3><p>Javaの基本構文と、オブジェクト指向プログラミングの基礎を習得。</p></div></article><article className="cert-card jlpt"><span className="cert-badge">N<span>2</span></span><div><small>JAPANESE LANGUAGE</small><h3>JLPT N2</h3><p>日本語能力試験N2に合格。幅広い場面で使われる日本語を理解できます。</p></div></article></div>
       </section>
 
       <section className="strengths panel coral" id="strengths">
         <div className="kicker"><span>04</span><p>HOW I WORK</p></div>
         <h2>MY<br />STRENGTHS<span>:</span></h2>
-        <div className="strength-list">{strengths.map((s, i) => <div key={s.title}><span>0{i + 1}</span><section><h3>{s.title}</h3><p>{s.note}</p></section><b>↗</b></div>)}</div>
+        <div className="strength-list">{strengths.map((s, i) => <div key={s.title}><span>0{i + 1}</span><div className="strength-copy"><h3>{s.title}</h3><p>{s.note}</p></div><b>↗</b></div>)}</div>
       </section>
 
       <section className="hobby panel" id="hobby">
