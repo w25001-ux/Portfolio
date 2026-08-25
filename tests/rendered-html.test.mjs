@@ -34,3 +34,12 @@ test("skills use evidence labels instead of unsupported percentages", async () =
   assert.match(page, /個人制作/);
   assert.doesNotMatch(page, /level:\s*\d+/);
 });
+
+test("portfolio links to the A&A Guitar Store project and live demo", async () => {
+  const page = await readFile(pageUrl, "utf8");
+
+  assert.match(page, /A&amp;A GUITAR STORE|A&A GUITAR STORE/);
+  assert.match(page, /github\.com\/w25001-ux\/Order-project/);
+  assert.match(page, /aa-guitar-store\.vercel\.app/);
+  assert.match(page, /project-guitar-store\.webp/);
+});
